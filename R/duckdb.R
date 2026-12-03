@@ -71,12 +71,20 @@ eflalo_create_tables <- function(con) {
 #'   DBI::dbDisconnect(con, shutdown = TRUE)
 #' }
 eflalo_json_to_duckdb <- function(json_path, con, schema_path = eflalo_schema_path()) {
+  if (!requireNamespace("duckdb", quietly = TRUE)) {
+    stop("The 'duckdb' package is needed for this function. Install it with install.packages(\"duckdb\").")
+  }
   eflalo_validate(json_path, schema_path)
   tables <- eflalo_json_read(json_path)
   eflalo_create_tables(con)
   DBI::dbWithTransaction(con, {
     for (name in eflalo_table_names) {   # parents before children, so the keys are satisfied
-      rows_append(tbl(con, name), tables[[name]], copy = TRUE, in_place = TRUE)
+      # Each table is registered as a temporary view (no copy, and no transaction of its own,
+      # unlike dplyr::rows_append(copy = TRUE)), then inserted by column name.
+      view <- paste0("eflalojson_import_", name)
+      duckdb::duckdb_register(con, view, tables[[name]])
+      on.exit(duckdb::duckdb_unregister(con, view), add = TRUE)
+      DBI::dbExecute(con, paste0("INSERT INTO ", name, " BY NAME SELECT * FROM ", view))
     }
   })
   invisible(vapply(tables, nrow, integer(1)))
