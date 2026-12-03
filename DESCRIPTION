@@ -3,15 +3,16 @@ Title: Exchange EFLALO and TACSAT Fisheries Data as JSON and Store It in DuckDB
 Version: 0.2.0
 Authors@R:
     c(person("Neil", "Campbell", email = "neil.campbell@ices.dk", role = c("aut", "cre")),
-      person("Jose", "Rodríguez", role = "aut"),
+      person("Jose", "Rodriguez Gutierrez", email = "jose.rodriguez@ieo.csic.es", role = "aut"),
       person("International Council for the Exploration of the Sea (ICES)", role = "cph"))
-Description: Reads and writes a JSON exchange format for logbook
-    data and vessel position data, in which each position links to the
+Description: Reads and writes a JSON exchange format for ICES EFLALO2 logbook
+    data and TACSAT2 vessel position data, in which each position links to the
     vessel, trip or log event it has been matched to. Files are validated
     against a JSON Schema, and data can be moved between the JSON format and a
     DuckDB database for work with 'dplyr' and 'dbplyr'.
 License: GPL (>= 2)
 Encoding: UTF-8
+LazyData: true
 Roxygen: list(markdown = TRUE)
 Depends:
     R (>= 4.1.0)

@@ -35,6 +35,11 @@ a list of tibbles, without a database.
 \author{
 \strong{Maintainer}: Neil Campbell \email{neil.campbell@ices.dk}
 
+Authors:
+\itemize{
+  \item Jose Rodriguez Gutierrez \email{jose.rodriguez@ieo.csic.es}
+}
+
 Other contributors:
 \itemize{
   \item International Council for the Exploration of the Sea (ICES) [copyright holder]

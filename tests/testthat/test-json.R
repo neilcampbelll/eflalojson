@@ -62,3 +62,8 @@ test_that("area codes must be FAO codes", {
   jsonlite::write_json(doc, bad, auto_unbox = TRUE, digits = NA)
   expect_error(eflalo_validate(bad))
 })
+
+test_that("the datasets match their JSON files", {
+  expect_equal(eflalo_example, eflalo_json_read(eflalo_example_path()))
+  expect_equal(eflalo_dummy, eflalo_json_read(eflalo_dummy_path()))
+})

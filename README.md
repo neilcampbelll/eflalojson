@@ -46,6 +46,24 @@ eflalo_example_path()
 eflalo_dummy_path()
 ```
 
+The same data are available as datasets, as tables in the same form as the database:
+
+```r
+eflalo_example            # or data(eflalo_example)
+eflalo_dummy$catches
+```
+
+### Starting from tables
+
+You can start from tables and create the JSON from them. Each dataset is a list of five data frames (`vessels`, `trips`, `log_events`, `catches`, `positions`); build your own in the same form and write it out:
+
+```r
+eflalo_json_write(eflalo_dummy, "dummy.json", pretty = TRUE)
+eflalo_validate("dummy.json")
+```
+
+The datasets themselves are built this way: `data-raw/make_data.R` reads one CSV file per table from `data-raw/`, saves the datasets and writes the JSON files in `inst/extdata/`. To change the example data, edit the CSV files and re-run that script.
+
 ## Usage
 
 ```r

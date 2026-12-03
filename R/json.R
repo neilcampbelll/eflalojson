@@ -55,20 +55,41 @@ eflalo_json_read <- function(json_path) {
   catches <- unlist(lapply(log_events, function(e)
     lapply(e$catches, function(c) c(c, LE_ID = e$LE_ID))), recursive = FALSE)
 
-  list(
-    vessels = records_to_tibble(doc$vessels, json_fields$vessel),
+  as_db_tables(list(
+    vessels    = records_to_tibble(doc$vessels, table_fields$vessels),
+    trips      = records_to_tibble(trips, table_fields$trips),
+    log_events = records_to_tibble(log_events, table_fields$log_events),
+    catches    = records_to_tibble(catches, table_fields$catches),
+    positions  = records_to_tibble(doc$positions, table_fields$positions)
+  ))
+}
 
-    trips = records_to_tibble(trips, c(VE_REF = "character", json_fields$trip)) |>
+# Columns of each table as written in the JSON (dates and times as text),
+# including the link to the parent table.
+table_fields <- list(
+  vessels    = json_fields$vessel,
+  trips      = c(VE_REF = "character", json_fields$trip),
+  log_events = c(FT_REF = "character", json_fields$log_event),
+  catches    = json_fields$catch,
+  positions  = json_fields$position
+)
+
+# Tables with dates and times as text (as in the JSON or a CSV file) -> database form.
+as_db_tables <- function(tables) {
+  list(
+    vessels = tables$vessels,
+
+    trips = tables$trips |>
       mutate(FT_DDATIM = as.POSIXct(paste(FT_DDAT, FT_DTIME), format = "%d/%m/%Y %H:%M", tz = "UTC"),
              FT_LDATIM = as.POSIXct(paste(FT_LDAT, FT_LTIME), format = "%d/%m/%Y %H:%M", tz = "UTC"),
              .keep = "unused"),
 
-    log_events = records_to_tibble(log_events, c(FT_REF = "character", json_fields$log_event)) |>
+    log_events = tables$log_events |>
       mutate(LE_CDAT = as.Date(LE_CDAT, format = "%d/%m/%Y")),
 
-    catches = records_to_tibble(catches, json_fields$catch),
+    catches = tables$catches,
 
-    positions = records_to_tibble(doc$positions, json_fields$position) |>
+    positions = tables$positions |>
       mutate(SI_DATIM = as.POSIXct(paste(SI_DATE, SI_TIME), format = "%d/%m/%Y %H:%M", tz = "UTC"),
              .keep = "unused")
   )

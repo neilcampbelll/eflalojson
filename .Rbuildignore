@@ -2,3 +2,4 @@
 ^\.Rproj\.user$
 ^\.gitignore$
 ^.*\.duckdb.*$
+^data-raw$
