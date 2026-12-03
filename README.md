@@ -1,8 +1,8 @@
 # eflalojson
 
-Exchange ICES **EFLALO2** logbook data and **TACSAT2** position data as JSON, and store it in **DuckDB** for work in R with dplyr and dbplyr.
+Work with logbook data and position data as JSON, and store it in **DuckDB** for work in R with dplyr and dbplyr.
 
-- **JSON** is the exchange format between partners. Each file is checked against a JSON Schema when it is loaded and when it is written.
+- **JSON** is seen as an exchange format. Each file is checked against a JSON Schema when it is loaded and when it is written.
 - **DuckDB** stores the data. Keys in the tables stop positions from pointing to trips or log events that do not exist.
 - **R** (dplyr / dbplyr) is where the data is cleaned, matched and validated.
 
@@ -10,7 +10,7 @@ Exchange ICES **EFLALO2** logbook data and **TACSAT2** position data as JSON, an
 
 ```r
 # install.packages("remotes")
-remotes::install_local("eflalojson_0.1.0.tar.gz")   # or install_github() once it is on GitHub
+remotes::install_github("neilcampbelll/eflalojson")  
 install.packages("duckdb")                          # for the database functions
 ```
 
