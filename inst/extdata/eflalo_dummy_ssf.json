@@ -1,0 +1,612 @@
+{
+  "crs": "EPSG:4326",
+  "vessels": [
+    {
+      "VE_REF": "VES001",
+      "VE_FLT": "LLS",
+      "VE_COU": "ESP",
+      "VE_LEN": 11.99,
+      "VE_KW": 100.03,
+      "VE_TON": 9.16,
+      "trips": [
+        {
+          "FT_REF": "TRIP004",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESAVS",
+          "FT_DDAT": "09/06/2000",
+          "FT_DTIME": "01:10",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESAVS",
+          "FT_LDAT": "09/06/2000",
+          "FT_LTIME": "13:15",
+          "log_events": [
+            {
+              "LE_ID": "TRIP004_1",
+              "LE_CDAT": "09/06/2000",
+              "LE_ELAT": 43.7167,
+              "LE_ELON": -6.1167,
+              "LE_GEAR": "LLS",
+              "LE_DIV": "27.8.c",
+              "LE_MET": "LLS_DEF_0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "HKE",
+                  "LE_KG": 432.9,
+                  "LE_EURO": 2084.4
+                },
+                {
+                  "LE_SPP": "WHB",
+                  "LE_KG": 8.1,
+                  "LE_EURO": 9.59
+                },
+                {
+                  "LE_SPP": "MAC",
+                  "LE_KG": 1.4,
+                  "LE_EURO": 2.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES002",
+      "VE_FLT": "FPO",
+      "VE_COU": "ESP",
+      "VE_LEN": 14.3,
+      "VE_KW": 51.48,
+      "VE_TON": 16.61,
+      "trips": [
+        {
+          "FT_REF": "TRIP009",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESRQM",
+          "FT_DDAT": "26/06/2000",
+          "FT_DTIME": "03:00",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESRQM",
+          "FT_LDAT": "27/06/2000",
+          "FT_LTIME": "13:00",
+          "log_events": [
+            {
+              "LE_ID": "TRIP009_1",
+              "LE_CDAT": "26/06/2000",
+              "LE_ELAT": 36.6967,
+              "LE_ELON": -2.3293,
+              "LE_GEAR": "FPO",
+              "LE_DIV": "37.1.1",
+              "LE_MET": "FPO_DEF_>0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "LKW",
+                  "LE_KG": 24.8,
+                  "LE_EURO": 272.81
+                }
+              ]
+            },
+            {
+              "LE_ID": "TRIP009_2",
+              "LE_CDAT": "27/06/2000",
+              "LE_ELAT": 35.8353,
+              "LE_ELON": -2.254,
+              "LE_GEAR": "FPO",
+              "LE_DIV": "37.1.1",
+              "LE_MET": "FPO_DEF_>0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "LKW",
+                  "LE_KG": 69.3,
+                  "LE_EURO": 767.19
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES003",
+      "VE_FLT": "GNS",
+      "VE_COU": "ESP",
+      "VE_LEN": 12.4,
+      "VE_KW": 46.34,
+      "VE_TON": 6.86,
+      "trips": [
+        {
+          "FT_REF": "TRIP010",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESPNL",
+          "FT_DDAT": "07/02/2000",
+          "FT_DTIME": "06:00",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESPNL",
+          "FT_LDAT": "07/02/2000",
+          "FT_LTIME": "10:00",
+          "log_events": [
+            {
+              "LE_ID": "TRIP010_1",
+              "LE_CDAT": "07/02/2000",
+              "LE_ELAT": 40.3563,
+              "LE_ELON": 0.4043,
+              "LE_GEAR": "GNS",
+              "LE_DIV": "37.1.1",
+              "LE_MET": "GNS_DEF_>=16_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "PAC",
+                  "LE_KG": 17.9,
+                  "LE_EURO": 119.8
+                },
+                {
+                  "LE_SPP": "SBA",
+                  "LE_KG": 4.2,
+                  "LE_EURO": 2.69
+                },
+                {
+                  "LE_SPP": "SRG",
+                  "LE_KG": 3.2,
+                  "LE_EURO": 6.68
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES004",
+      "VE_FLT": "LLS",
+      "VE_COU": "ESP",
+      "VE_LEN": 11.76,
+      "VE_KW": 70.61,
+      "VE_TON": 8.56,
+      "trips": [
+        {
+          "FT_REF": "TRIP012",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESLLC",
+          "FT_DDAT": "07/11/2000",
+          "FT_DTIME": "04:00",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESLLC",
+          "FT_LDAT": "07/11/2000",
+          "FT_LTIME": "14:00",
+          "log_events": [
+            {
+              "LE_ID": "TRIP012_1",
+              "LE_CDAT": "07/11/2000",
+              "LE_ELAT": 42.4287,
+              "LE_ELON": 3.1862,
+              "LE_GEAR": "LLS",
+              "LE_DIV": "37.1.2",
+              "LE_MET": "LLS_DEF_0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "GFB",
+                  "LE_KG": 33,
+                  "LE_EURO": 346.55
+                },
+                {
+                  "LE_SPP": "COE",
+                  "LE_KG": 25,
+                  "LE_EURO": 60.17
+                },
+                {
+                  "LE_SPP": "CBR",
+                  "LE_KG": 11,
+                  "LE_EURO": 43.3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES005",
+      "VE_FLT": "FPO",
+      "VE_COU": "ESP",
+      "VE_LEN": 11.5,
+      "VE_KW": 47.81,
+      "VE_TON": 7.06,
+      "trips": [
+        {
+          "FT_REF": "TRIP005",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESZJY",
+          "FT_DDAT": "04/01/2000",
+          "FT_DTIME": "04:00",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESZJY",
+          "FT_LDAT": "04/01/2000",
+          "FT_LTIME": "11:00",
+          "log_events": [
+            {
+              "LE_ID": "TRIP005_1",
+              "LE_CDAT": "04/01/2000",
+              "LE_ELAT": 37.1083,
+              "LE_ELON": -6.9367,
+              "LE_GEAR": "FPO",
+              "LE_DIV": "27.9.a",
+              "LE_MET": "FPO_MOL_>0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "OCC",
+                  "LE_KG": 270,
+                  "LE_EURO": 1350
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES006",
+      "VE_FLT": "FPO",
+      "VE_COU": "ESP",
+      "VE_LEN": 10.5,
+      "VE_KW": 22.06,
+      "VE_TON": 7,
+      "trips": [
+        {
+          "FT_REF": "TRIP001",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESMAI",
+          "FT_DDAT": "04/07/2000",
+          "FT_DTIME": "07:00",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESMAI",
+          "FT_LDAT": "04/07/2000",
+          "FT_LTIME": "14:00",
+          "log_events": [
+            {
+              "LE_ID": "TRIP001_1",
+              "LE_CDAT": "04/07/2000",
+              "LE_ELAT": 43.3333,
+              "LE_ELON": -8.7167,
+              "LE_GEAR": "FPO",
+              "LE_DIV": "27.8.c",
+              "LE_MET": "FPO_MOL_>0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "OCC",
+                  "LE_KG": 33.5,
+                  "LE_EURO": 344.3
+                },
+                {
+                  "LE_SPP": "LIO",
+                  "LE_KG": 3.8,
+                  "LE_EURO": 71.64
+                },
+                {
+                  "LE_SPP": "COE",
+                  "LE_KG": 2.8,
+                  "LE_EURO": 0.28
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES007",
+      "VE_FLT": "GNS",
+      "VE_COU": "ESP",
+      "VE_LEN": 14.95,
+      "VE_KW": 110.32,
+      "VE_TON": 22.53,
+      "trips": [
+        {
+          "FT_REF": "TRIP002",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESSNI",
+          "FT_DDAT": "24/07/2000",
+          "FT_DTIME": "00:23",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESVGO",
+          "FT_LDAT": "25/07/2000",
+          "FT_LTIME": "21:32",
+          "log_events": [
+            {
+              "LE_ID": "TRIP002_1",
+              "LE_CDAT": "24/07/2000",
+              "LE_ELAT": 42.2,
+              "LE_ELON": -9.3,
+              "LE_GEAR": "GNS",
+              "LE_DIV": "27.9.a",
+              "LE_MET": "GNS_DEF_90-99_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "HKE",
+                  "LE_KG": 132.3,
+                  "LE_EURO": 554.46
+                },
+                {
+                  "LE_SPP": "JAX",
+                  "LE_KG": 51.5,
+                  "LE_EURO": 184.03
+                }
+              ]
+            },
+            {
+              "LE_ID": "TRIP002_2",
+              "LE_CDAT": "25/07/2000",
+              "LE_ELAT": 42.4167,
+              "LE_ELON": -9.3167,
+              "LE_GEAR": "GNS",
+              "LE_DIV": "27.9.a",
+              "LE_MET": "GNS_DEF_90-99_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "HKE",
+                  "LE_KG": 143.3,
+                  "LE_EURO": 600.34
+                },
+                {
+                  "LE_SPP": "JAX",
+                  "LE_KG": 9.6,
+                  "LE_EURO": 34.09
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES008",
+      "VE_FLT": "GNS",
+      "VE_COU": "ESP",
+      "VE_LEN": 11.2,
+      "VE_KW": 30.89,
+      "VE_TON": 8.02,
+      "trips": [
+        {
+          "FT_REF": "TRIP003",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESSNI",
+          "FT_DDAT": "31/08/2000",
+          "FT_DTIME": "05:00",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESSNI",
+          "FT_LDAT": "31/08/2000",
+          "FT_LTIME": "13:35",
+          "log_events": [
+            {
+              "LE_ID": "TRIP003_1",
+              "LE_CDAT": "31/08/2000",
+              "LE_ELAT": 42.5267,
+              "LE_ELON": -9.0467,
+              "LE_GEAR": "GNS",
+              "LE_DIV": "27.9.a",
+              "LE_MET": "GNS_DEF_60-69_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "XOD",
+                  "LE_KG": 67.1,
+                  "LE_EURO": 228.54
+                },
+                {
+                  "LE_SPP": "CBR",
+                  "LE_KG": 14.3,
+                  "LE_EURO": 26.9
+                },
+                {
+                  "LE_SPP": "POL",
+                  "LE_KG": 12.5,
+                  "LE_EURO": 62.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES009",
+      "VE_FLT": "GNS",
+      "VE_COU": "ESP",
+      "VE_LEN": 13.4,
+      "VE_KW": 94.14,
+      "VE_TON": 13.69,
+      "trips": [
+        {
+          "FT_REF": "TRIP006",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESZEA",
+          "FT_DDAT": "14/01/2000",
+          "FT_DTIME": "04:45",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESZEA",
+          "FT_LDAT": "14/01/2000",
+          "FT_LTIME": "12:20",
+          "log_events": [
+            {
+              "LE_ID": "TRIP006_1",
+              "LE_CDAT": "14/01/2000",
+              "LE_ELAT": 36.2833,
+              "LE_ELON": -6.2167,
+              "LE_GEAR": "GNS",
+              "LE_DIV": "27.9.a",
+              "LE_MET": "GNS_DEF_50-59_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "GBR",
+                  "LE_KG": 31,
+                  "LE_EURO": 130.99
+                },
+                {
+                  "LE_SPP": "UBS",
+                  "LE_KG": 11,
+                  "LE_EURO": 56.99
+                },
+                {
+                  "LE_SPP": "RPG",
+                  "LE_KG": 7.3,
+                  "LE_EURO": 134.97
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES010",
+      "VE_FLT": "LLS",
+      "VE_COU": "ESP",
+      "VE_LEN": 11,
+      "VE_KW": 29.42,
+      "VE_TON": 8.1,
+      "trips": [
+        {
+          "FT_REF": "TRIP007",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESBDF",
+          "FT_DDAT": "14/03/2000",
+          "FT_DTIME": "00:00",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESBDF",
+          "FT_LDAT": "14/03/2000",
+          "FT_LTIME": "08:00",
+          "log_events": [
+            {
+              "LE_ID": "TRIP007_1",
+              "LE_CDAT": "14/03/2000",
+              "LE_ELAT": 36.0293,
+              "LE_ELON": -5.7187,
+              "LE_GEAR": "LLS",
+              "LE_DIV": "27.9.a",
+              "LE_MET": "LLS_DEF_0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "RPG",
+                  "LE_KG": 12.3,
+                  "LE_EURO": 198.99
+                },
+                {
+                  "LE_SPP": "GBR",
+                  "LE_KG": 7.4,
+                  "LE_EURO": 53.16
+                },
+                {
+                  "LE_SPP": "SRG",
+                  "LE_KG": 3.8,
+                  "LE_EURO": 33.91
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES011",
+      "VE_FLT": "FPO",
+      "VE_COU": "ESP",
+      "VE_LEN": 13,
+      "VE_KW": 94.14,
+      "VE_TON": 9.4,
+      "trips": [
+        {
+          "FT_REF": "TRIP008",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESMOT",
+          "FT_DDAT": "09/03/2000",
+          "FT_DTIME": "00:27",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESMOT",
+          "FT_LDAT": "09/03/2000",
+          "FT_LTIME": "15:55",
+          "log_events": [
+            {
+              "LE_ID": "TRIP008_1",
+              "LE_CDAT": "09/03/2000",
+              "LE_ELAT": 36.2,
+              "LE_ELON": -3.7667,
+              "LE_GEAR": "FPO",
+              "LE_DIV": "37.1.1",
+              "LE_MET": "FPO_DEF_>0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "LKW",
+                  "LE_KG": 90.5,
+                  "LE_EURO": 1839.06
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "VES012",
+      "VE_FLT": "LLS",
+      "VE_COU": "ESP",
+      "VE_LEN": 12.5,
+      "VE_KW": 57.37,
+      "VE_TON": 6.75,
+      "trips": [
+        {
+          "FT_REF": "TRIP011",
+          "FT_DCOU": "ESP",
+          "FT_DHAR": "ESRQM",
+          "FT_DDAT": "15/06/2000",
+          "FT_DTIME": "00:25",
+          "FT_LCOU": "ESP",
+          "FT_LHAR": "ESRQM",
+          "FT_LDAT": "16/06/2000",
+          "FT_LTIME": "12:08",
+          "log_events": [
+            {
+              "LE_ID": "TRIP011_1",
+              "LE_CDAT": "15/06/2000",
+              "LE_ELAT": 36.669,
+              "LE_ELON": -2.223,
+              "LE_GEAR": "LLS",
+              "LE_DIV": "37.1.1",
+              "LE_MET": "LLS_DEF_0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "RPG",
+                  "LE_KG": 64.2,
+                  "LE_EURO": 1062.95
+                }
+              ]
+            },
+            {
+              "LE_ID": "TRIP011_2",
+              "LE_CDAT": "16/06/2000",
+              "LE_ELAT": 36.6882,
+              "LE_ELON": -2.221,
+              "LE_GEAR": "LLS",
+              "LE_DIV": "37.1.1",
+              "LE_MET": "LLS_DEF_0_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "RSE",
+                  "LE_KG": 23.2,
+                  "LE_EURO": 440.9
+                },
+                {
+                  "LE_SPP": "FOR",
+                  "LE_KG": 16.4,
+                  "LE_EURO": 123
+                },
+                {
+                  "LE_SPP": "RPG",
+                  "LE_KG": 9.9,
+                  "LE_EURO": 164.02
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "positions": []
+}

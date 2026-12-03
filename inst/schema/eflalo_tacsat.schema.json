@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eflalo_tacsat.schema.json",
+  "title": "EFLALO2 + TACSAT2 (JSON)",
+  "description": "JSON form of the ICES EFLALO2 logbook and TACSAT2 position formats (ices-eg/ICES-VMS-and-Logbook-Data-Call, 'b_EFLALO & TACSAT Formats.md'), using FAO standard codes where they exist (ASFIS species, ISSCFG gear, FAO fishing areas). Logbook: vessels -> trips -> log events -> catches (one entry per species). Positions: one flat list; each position links into the logbook through VE_REF (always), FT_REF (if matched to a trip) and LE_ID (if matched to a log event).",
+  "type": "object",
+  "required": [
+    "crs",
+    "vessels",
+    "positions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "crs": {
+      "description": "Coordinate reference system for all positions (LE_SLAT/LE_SLON/LE_ELAT/LE_ELON and SI_LATI/SI_LONG). Geographic WGS 84 (decimal degrees).",
+      "const": "EPSG:4326"
+    },
+    "vessels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vessel"
+      }
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/position"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "description": "DD/MM/YYYY",
+      "type": "string",
+      "pattern": "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}$"
+    },
+    "time": {
+      "description": "HH:MM",
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "country": {
+      "description": "ISO 3166-1 alpha-3 code",
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "harbour": {
+      "description": "UN LOCODE (2-letter country + 3-character location)",
+      "type": "string",
+      "pattern": "^[A-Z]{2}[A-Z0-9]{3}$"
+    },
+    "latitude": {
+      "description": "Decimal degrees, in the CRS given by the top-level crs field",
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "description": "Decimal degrees, in the CRS given by the top-level crs field",
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "VE_REF": {
+      "description": "Vessel ID",
+      "type": "string",
+      "maxLength": 20
+    },
+    "FT_REF": {
+      "description": "Fishing trip reference number",
+      "type": "string",
+      "maxLength": 20
+    },
+    "LE_ID": {
+      "description": "Log event ID: FT_REF_number (1, 2, 3, ...)",
+      "type": "string",
+      "maxLength": 25,
+      "pattern": "^.+_[0-9]+$"
+    },
+    "vessel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "VE_REF",
+        "VE_FLT",
+        "VE_COU",
+        "VE_LEN",
+        "VE_KW",
+        "trips"
+      ],
+      "properties": {
+        "VE_REF": {
+          "$ref": "#/$defs/VE_REF"
+        },
+        "VE_FLT": {
+          "description": "Fleet (DCF regulation)",
+          "type": "string"
+        },
+        "VE_COU": {
+          "description": "Home country",
+          "$ref": "#/$defs/country"
+        },
+        "VE_LEN": {
+          "description": "Vessel length, overall (m)",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "VE_KW": {
+          "description": "Vessel power (kW)",
+          "type": "number",
+          "minimum": 0
+        },
+        "VE_TON": {
+          "description": "Tonnage (GT). Optional.",
+          "type": "number",
+          "minimum": 0
+        },
+        "trips": {
+          "description": "May be empty for a vessel that has positions but no logbook trips.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trip"
+          }
+        }
+      }
+    },
+    "trip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FT_REF",
+        "FT_DCOU",
+        "FT_DHAR",
+        "FT_DDAT",
+        "FT_DTIME",
+        "FT_LCOU",
+        "FT_LHAR",
+        "FT_LDAT",
+        "FT_LTIME",
+        "log_events"
+      ],
+      "properties": {
+        "FT_REF": {
+          "$ref": "#/$defs/FT_REF"
+        },
+        "FT_DCOU": {
+          "description": "Departure country",
+          "$ref": "#/$defs/country"
+        },
+        "FT_DHAR": {
+          "description": "Departure harbour",
+          "$ref": "#/$defs/harbour"
+        },
+        "FT_DDAT": {
+          "description": "Departure date",
+          "$ref": "#/$defs/date"
+        },
+        "FT_DTIME": {
+          "description": "Departure time",
+          "$ref": "#/$defs/time"
+        },
+        "FT_LCOU": {
+          "description": "Landing country",
+          "$ref": "#/$defs/country"
+        },
+        "FT_LHAR": {
+          "description": "Landing harbour",
+          "$ref": "#/$defs/harbour"
+        },
+        "FT_LDAT": {
+          "description": "Arrival date",
+          "$ref": "#/$defs/date"
+        },
+        "FT_LTIME": {
+          "description": "Arrival time",
+          "$ref": "#/$defs/time"
+        },
+        "log_events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/log_event"
+          }
+        }
+      }
+    },
+    "log_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "LE_ID",
+        "LE_CDAT",
+        "LE_GEAR",
+        "LE_DIV",
+        "LE_MET",
+        "catches"
+      ],
+      "properties": {
+        "LE_ID": {
+          "$ref": "#/$defs/LE_ID"
+        },
+        "LE_CDAT": {
+          "description": "Catch date",
+          "$ref": "#/$defs/date"
+        },
+        "LE_STIME": {
+          "description": "Log event start time. Optional.",
+          "$ref": "#/$defs/time"
+        },
+        "LE_ETIME": {
+          "description": "Log event end time. Optional.",
+          "$ref": "#/$defs/time"
+        },
+        "LE_SLAT": {
+          "description": "Start position latitude. Optional.",
+          "$ref": "#/$defs/latitude"
+        },
+        "LE_SLON": {
+          "description": "Start position longitude. Optional.",
+          "$ref": "#/$defs/longitude"
+        },
+        "LE_ELAT": {
+          "description": "End position latitude. Optional.",
+          "$ref": "#/$defs/latitude"
+        },
+        "LE_ELON": {
+          "description": "End position longitude. Optional.",
+          "$ref": "#/$defs/longitude"
+        },
+        "LE_GEAR": {
+          "description": "Gear: FAO ISSCFG 3-letter code (as DCF métier level 4), e.g. GNS, FPO, LLS",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "LE_MSZ": {
+          "description": "Mesh size (mm stretched mesh). Optional; leave out for gears without a mesh.",
+          "type": "number",
+          "minimum": 0
+        },
+        "LE_RECT": {
+          "description": "ICES statistical rectangle, e.g. 37F5; NA = unallocated. Optional; only applies in FAO area 27 (ICES area).",
+          "type": "string",
+          "pattern": "^([0-9]{2}[A-M][0-9]|NA)$"
+        },
+        "LE_DIV": {
+          "description": "FAO fishing area code at the most detailed level available, e.g. 27.9.a (ICES division) or 37.1.1 (Mediterranean division).",
+          "type": "string",
+          "pattern": "^[0-9]{2}(\\.[0-9a-z]+)*$"
+        },
+        "LE_MET": {
+          "description": "Fishing activity (métier), from Lot2 tool output",
+          "type": "string"
+        },
+        "catches": {
+          "description": "Catches of the log event, one entry per species. Replaces the wide-format pairs LE_KG_<SP> / LE_EURO_<SP>. May be empty, e.g. for a log event built from spatial data with no catch record.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "LE_SPP",
+              "LE_KG",
+              "LE_EURO"
+            ],
+            "properties": {
+              "LE_SPP": {
+                "description": "FAO ASFIS 3-alpha species code",
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "LE_KG": {
+                "description": "Landing weight estimate (kg)",
+                "type": "number",
+                "minimum": 0
+              },
+              "LE_EURO": {
+                "description": "Landing value (EURO)",
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "position": {
+      "description": "One TACSAT2 record. VE_REF is always present; FT_REF is added when matched to a trip; LE_ID is added when matched to a log event within that trip. SI_STATE is added once the position has been validated.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "VE_REF",
+        "SI_LATI",
+        "SI_LONG",
+        "SI_DATE",
+        "SI_TIME",
+        "SI_SP",
+        "SI_HE"
+      ],
+      "dependentRequired": {
+        "LE_ID": [
+          "FT_REF"
+        ]
+      },
+      "properties": {
+        "VE_REF": {
+          "$ref": "#/$defs/VE_REF"
+        },
+        "FT_REF": {
+          "description": "Trip this position is matched to. Absent if not matched to a trip.",
+          "$ref": "#/$defs/FT_REF"
+        },
+        "LE_ID": {
+          "description": "Log event this position is matched to. Absent if not matched to a log event. Requires FT_REF.",
+          "$ref": "#/$defs/LE_ID"
+        },
+        "SI_LATI": {
+          "description": "Latitude",
+          "$ref": "#/$defs/latitude"
+        },
+        "SI_LONG": {
+          "description": "Longitude",
+          "$ref": "#/$defs/longitude"
+        },
+        "SI_DATE": {
+          "description": "Date",
+          "$ref": "#/$defs/date"
+        },
+        "SI_TIME": {
+          "description": "Time (UTC)",
+          "$ref": "#/$defs/time"
+        },
+        "SI_SP": {
+          "description": "Instantaneous speed (knots)",
+          "type": "number",
+          "minimum": 0
+        },
+        "SI_HE": {
+          "description": "Instantaneous heading (degrees)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "SI_STATE": {
+          "description": "Validated activity. Absent if not yet validated.",
+          "enum": [
+            "steaming",
+            "hauling",
+            "fishing"
+          ]
+        }
+      }
+    }
+  }
+}

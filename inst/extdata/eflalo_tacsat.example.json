@@ -1,0 +1,142 @@
+{
+  "crs": "EPSG:4326",
+  "vessels": [
+    {
+      "VE_REF": "NOR00042",
+      "VE_FLT": "PG_VL0010",
+      "VE_COU": "NOR",
+      "VE_LEN": 9.8,
+      "VE_KW": 110,
+      "trips": [
+        {
+          "FT_REF": "NOR2024000123",
+          "FT_DCOU": "NOR",
+          "FT_DHAR": "NOTOS",
+          "FT_DDAT": "04/02/2024",
+          "FT_DTIME": "05:30",
+          "FT_LCOU": "NOR",
+          "FT_LHAR": "NOTOS",
+          "FT_LDAT": "04/02/2024",
+          "FT_LTIME": "15:10",
+          "log_events": [
+            {
+              "LE_ID": "NOR2024000123_1",
+              "LE_CDAT": "04/02/2024",
+              "LE_STIME": "07:00",
+              "LE_ETIME": "09:30",
+              "LE_GEAR": "GNS",
+              "LE_MSZ": 160,
+              "LE_RECT": "68G7",
+              "LE_DIV": "27.2.a",
+              "LE_MET": "GNS_DEF_>=120_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "COD",
+                  "LE_KG": 420,
+                  "LE_EURO": 1512
+                }
+              ]
+            },
+            {
+              "LE_ID": "NOR2024000123_2",
+              "LE_CDAT": "04/02/2024",
+              "LE_STIME": "11:00",
+              "LE_ETIME": "13:00",
+              "LE_GEAR": "GNS",
+              "LE_MSZ": 160,
+              "LE_RECT": "68G7",
+              "LE_DIV": "27.2.a",
+              "LE_MET": "GNS_DEF_>=120_0_0",
+              "catches": [
+                {
+                  "LE_SPP": "COD",
+                  "LE_KG": 310,
+                  "LE_EURO": 1116
+                },
+                {
+                  "LE_SPP": "HAD",
+                  "LE_KG": 45,
+                  "LE_EURO": 108
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "VE_REF": "NOR00077",
+      "VE_FLT": "HOK_VL0010",
+      "VE_COU": "NOR",
+      "VE_LEN": 7.2,
+      "VE_KW": 45,
+      "trips": []
+    }
+  ],
+  "positions": [
+    {
+      "VE_REF": "NOR00042",
+      "FT_REF": "NOR2024000123",
+      "SI_LATI": 69.65,
+      "SI_LONG": 18.95,
+      "SI_DATE": "04/02/2024",
+      "SI_TIME": "06:00",
+      "SI_SP": 7.5,
+      "SI_HE": 45,
+      "SI_STATE": "steaming"
+    },
+    {
+      "VE_REF": "NOR00042",
+      "FT_REF": "NOR2024000123",
+      "LE_ID": "NOR2024000123_1",
+      "SI_LATI": 69.71,
+      "SI_LONG": 19.1,
+      "SI_DATE": "04/02/2024",
+      "SI_TIME": "07:30",
+      "SI_SP": 1.8,
+      "SI_HE": 120,
+      "SI_STATE": "hauling"
+    },
+    {
+      "VE_REF": "NOR00042",
+      "FT_REF": "NOR2024000123",
+      "LE_ID": "NOR2024000123_2",
+      "SI_LATI": 69.74,
+      "SI_LONG": 19.18,
+      "SI_DATE": "04/02/2024",
+      "SI_TIME": "11:30",
+      "SI_SP": 1.5,
+      "SI_HE": 210,
+      "SI_STATE": "hauling"
+    },
+    {
+      "VE_REF": "NOR00042",
+      "FT_REF": "NOR2024000123",
+      "SI_LATI": 69.7,
+      "SI_LONG": 19.05,
+      "SI_DATE": "04/02/2024",
+      "SI_TIME": "14:00",
+      "SI_SP": 7.0,
+      "SI_HE": 250
+    },
+    {
+      "VE_REF": "NOR00042",
+      "SI_LATI": 69.66,
+      "SI_LONG": 18.96,
+      "SI_DATE": "06/02/2024",
+      "SI_TIME": "09:00",
+      "SI_SP": 6.2,
+      "SI_HE": 30
+    },
+    {
+      "VE_REF": "NOR00077",
+      "SI_LATI": 69.8,
+      "SI_LONG": 19.4,
+      "SI_DATE": "05/02/2024",
+      "SI_TIME": "10:15",
+      "SI_SP": 2.1,
+      "SI_HE": 90,
+      "SI_STATE": "fishing"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+# eflalojson
+
+Exchange ICES **EFLALO2** logbook data and **TACSAT2** position data as JSON, and store it in **DuckDB** for work in R with dplyr and dbplyr.
+
+- **JSON** is the exchange format between partners. Each file is checked against a JSON Schema when it is loaded and when it is written.
+- **DuckDB** stores the data. Keys in the tables stop positions from pointing to trips or log events that do not exist.
+- **R** (dplyr / dbplyr) is where the data is cleaned, matched and validated.
+
+## Installation
+
+```r
+# install.packages("remotes")
+remotes::install_local("eflalojson_0.1.0.tar.gz")   # or install_github() once it is on GitHub
+install.packages("duckdb")                          # for the database functions
+```
+
+## The JSON format
+
+A file has three parts:
+
+| Part | Content |
+|---|---|
+| `crs` | Coordinate reference system, `"EPSG:4326"` (WGS 84) |
+| `vessels` | The logbook: vessels → trips → log events → catches (one entry per species: `LE_SPP`, `LE_KG`, `LE_EURO`) |
+| `positions` | All TACSAT records, in one list |
+
+Each position always has `VE_REF`. It gains `FT_REF` when matched to a trip, and `LE_ID` when matched to a log event. `SI_STATE` (`steaming`, `hauling` or `fishing`) records the validated activity.
+
+Codes follow FAO standards wherever they exist:
+
+| Field | Standard | Example |
+|---|---|---|
+| `LE_SPP` | FAO ASFIS 3-alpha species code | `HKE` |
+| `LE_GEAR` | FAO ISSCFG gear code | `GNS` |
+| `LE_DIV` | FAO fishing area, most detailed level available | `27.9.a`, `37.1.1` |
+| `VE_COU`, `FT_DCOU`, `FT_LCOU` | ISO 3166-1 alpha-3 | `ESP` |
+| `FT_DHAR`, `FT_LHAR` | UN/LOCODE | `ESVGO` |
+
+`LE_MSZ` (mesh size) and `LE_RECT` (ICES rectangle) are optional: not all gears have a mesh, and ICES rectangles only exist in FAO area 27.
+
+The schema, a small example and a larger set of small-scale dummy data are installed with the package:
+
+```r
+eflalo_schema_path()
+eflalo_example_path()
+eflalo_dummy_path()
+```
+
+## Usage
+
+```r
+library(eflalojson)
+library(dplyr)
+
+con <- DBI::dbConnect(duckdb::duckdb(), "eflalo_tacsat.duckdb")
+
+# load a JSON file (checked against the schema first)
+eflalo_json_to_duckdb("partner_data.json", con)
+
+# work with the tables
+tbl(con, "positions") |> count(VE_REF, SI_STATE)
+
+# write results back, e.g. validated activity
+rows_update(tbl(con, "positions"), new_states, by = c("VE_REF", "SI_DATIM"),
+            copy = TRUE, in_place = TRUE, unmatched = "ignore")
+
+# export to JSON (checked against the schema afterwards)
+duckdb_to_eflalo_json(con, "export.json")
+duckdb_to_eflalo_json(con, "export_NOR00042.json", ve_ref = "NOR00042")
+
+DBI::dbDisconnect(con, shutdown = TRUE)
+```
+
+## Database tables
+
+| Table | One row per | Key | Links to |
+|---|---|---|---|
+| `vessels` | vessel | `VE_REF` | – |
+| `trips` | trip | `FT_REF` | `vessels` by `VE_REF` |
+| `log_events` | log event | `LE_ID` | `trips` by `FT_REF` |
+| `catches` | species in a log event | `LE_ID`, `LE_SPP` | `log_events` by `LE_ID` |
+| `positions` | position | – | `vessels`, and optionally `trips` / `log_events` |
+
+Dates and times are stored as timestamps with the vmstools names (`FT_DDATIM`, `FT_LDATIM`, `SI_DATIM`); `LE_CDAT` is a date. They are converted back to `DD/MM/YYYY` and `HH:MM` on export.
+
+## Notes
+
+- DuckDB allows only one process to write to a database file at a time, so each partner should keep their own database and exchange JSON files.
+- The schema checks each value on its own. Links between records are checked by the database keys. Other consistency checks (for example catch dates within the trip) are not yet included.
+- Field codes and formats follow the ICES [EFLALO & TACSAT format definitions](https://github.com/ices-eg/ICES-VMS-and-Logbook-Data-Call/blob/main/b_EFLALO%20%26%20TACSAT%20Formats.md).
+
+## Licence
+
+Copyright © International Council for the Exploration of the Sea (ICES).
+
+- The R code is released under the [GNU General Public License](https://www.gnu.org/licenses/), version 2 or later (`GPL (>= 2)`), the same licence as [icesVMS](https://github.com/ices-tools-prod/icesVMS).
+- The JSON Schema and the example and dummy data in `inst/` are released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
