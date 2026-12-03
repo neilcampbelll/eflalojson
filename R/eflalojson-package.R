@@ -20,15 +20,18 @@
 #' * [eflalo_validate()]: check a JSON file against the schema.
 #' * [eflalo_json_read()] and [eflalo_json_write()]: convert between JSON and
 #'   a list of tibbles, without a database.
+#' * [plot_trips()], [plot_fishing_raster()] and [plot_catch_by_vessel()]:
+#'   example plots of data in the database.
 #'
 #' @keywords internal
-#' @importFrom dplyr all_of arrange as_tibble collect filter mutate rows_append
-#'   select semi_join tbl
+#' @importFrom dplyr .data all_of arrange as_tibble collect count desc filter group_by
+#'   inner_join mutate rows_append select semi_join summarise tbl
 #' @importFrom dbplyr sql
 "_PACKAGE"
 
 utils::globalVariables(c(
   "VE_REF", "FT_REF", "LE_ID", "LE_SPP",
   "FT_DDAT", "FT_DTIME", "FT_LDAT", "FT_LTIME", "FT_DDATIM", "FT_LDATIM",
-  "LE_CDAT", "SI_DATE", "SI_TIME", "SI_DATIM"
+  "LE_CDAT", "SI_DATE", "SI_TIME", "SI_DATIM", "SI_LATI", "SI_LONG", "SI_STATE",
+  "track", "cell_x", "cell_y", "n", "total", "species"
 ))

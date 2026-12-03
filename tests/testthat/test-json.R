@@ -46,7 +46,7 @@ test_that("the small-scale dummy data passes the schema and survives a round tri
   expect_true(eflalo_validate(eflalo_dummy_path()))
   tables <- eflalo_json_read(eflalo_dummy_path())
   expect_equal(vapply(tables, nrow, integer(1)),
-               c(vessels = 12L, trips = 12L, log_events = 15L, catches = 33L, positions = 0L))
+               c(vessels = 12L, trips = 12L, log_events = 15L, catches = 33L, positions = 785L))
   expect_true(all(is.na(tables$log_events$LE_MSZ)))
   expect_true(all(is.na(tables$log_events$LE_RECT)))
   out <- withr::local_tempfile(fileext = ".json")

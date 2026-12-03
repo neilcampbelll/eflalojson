@@ -23,7 +23,14 @@
 #' [eflalo_json_read()]: 12 Spanish small-scale vessels with one trip each, in
 #' the Atlantic (FAO divisions 27.8.c and 27.9.a) and the Mediterranean
 #' (37.1.1 and 37.1.2). Log events have end positions but no mesh size or ICES
-#' rectangle. There are no positions.
+#' rectangle.
+#'
+#' The logbook data are Jose Rodriguez Gutierrez's dummy data. The positions
+#' are simulated (`data-raw/simulate_positions.R`): every 10 minutes, steaming
+#' from the departure harbour, fishing along a line ending at each log event's
+#' end position, and steaming to the landing harbour. One trip (TRIP012) is
+#' not yet validated (no `SI_STATE`), and two short outings have no logbook
+#' trip, so are linked only to their vessel.
 #'
 #' @format A named list of five tibbles, in the same form as the database
 #'   tables:
@@ -32,7 +39,7 @@
 #'   \item{trips}{12 trips}
 #'   \item{log_events}{15 log events}
 #'   \item{catches}{33 catches, one row per species per log event}
-#'   \item{positions}{0 positions}
+#'   \item{positions}{785 simulated positions}
 #' }
 #' @examples
 #' eflalo_dummy$catches

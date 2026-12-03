@@ -30,6 +30,8 @@ Main functions:
 \item \code{\link[=eflalo_validate]{eflalo_validate()}}: check a JSON file against the schema.
 \item \code{\link[=eflalo_json_read]{eflalo_json_read()}} and \code{\link[=eflalo_json_write]{eflalo_json_write()}}: convert between JSON and
 a list of tibbles, without a database.
+\item \code{\link[=plot_trips]{plot_trips()}}, \code{\link[=plot_fishing_raster]{plot_fishing_raster()}} and \code{\link[=plot_catch_by_vessel]{plot_catch_by_vessel()}}:
+example plots of data in the database.
 }
 }
 \author{

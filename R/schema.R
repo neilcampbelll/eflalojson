@@ -30,7 +30,8 @@ eflalo_example_path <- function() {
 #' Dummy logbook data for 12 Spanish small-scale vessels (one trip each,
 #' 15 log events, 33 catches) in the Atlantic (FAO divisions 27.8.c and
 #' 27.9.a) and the Mediterranean (37.1.1 and 37.1.2). Log events have end
-#' positions but no mesh size or ICES rectangle. There are no positions.
+#' positions but no mesh size or ICES rectangle. Its 785 positions are
+#' simulated; see [eflalo_dummy] for details.
 #'
 #' @return The path to `eflalo_dummy_ssf.json`.
 #' @export

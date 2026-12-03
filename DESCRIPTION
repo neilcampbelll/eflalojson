@@ -1,6 +1,6 @@
 Package: eflalojson
 Title: Exchange EFLALO and TACSAT Fisheries Data as JSON and Store It in DuckDB
-Version: 0.2.2
+Version: 0.3.1
 Authors@R:
     c(person("Neil", "Campbell", email = "neil.campbell@ices.dk", role = c("aut", "cre")),
       person("Jose", "Rodriguez Gutierrez", email = "jose.rodriguez@ieo.csic.es", role = "aut"),
@@ -24,7 +24,13 @@ Imports:
     jsonvalidate
 Suggests:
     duckdb,
+    ggplot2,
+    rnaturalearth,
+    rnaturalearthdata,
+    rnaturalearthhires,
+    sf,
     testthat (>= 3.0.0),
     withr
+Additional_repositories: https://ropensci.r-universe.dev
 Config/testthat/edition: 3
 RoxygenNote: 7.3.1

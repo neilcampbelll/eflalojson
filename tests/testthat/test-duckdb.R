@@ -53,7 +53,7 @@ test_that("exporting one vessel keeps only its data", {
 test_that("the small-scale dummy data loads and exports unchanged", {
   con <- new_db()
   eflalo_json_to_duckdb(eflalo_dummy_path(), con)
-  expect_equal(unname(row_counts(con)), c(12, 12, 15, 33, 0))
+  expect_equal(unname(row_counts(con)), c(12, 12, 15, 33, 785))
   out <- withr::local_tempfile(fileext = ".json")
   duckdb_to_eflalo_json(con, out)
   expect_equal(jsonlite::read_json(out), jsonlite::read_json(eflalo_dummy_path()))

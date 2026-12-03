@@ -89,6 +89,29 @@ duckdb_to_eflalo_json(con, "export_NOR00042.json", ve_ref = "NOR00042")
 DBI::dbDisconnect(con, shutdown = TRUE)
 ```
 
+## Example plots
+
+Three functions show how to work with the data once it is in the database. Each filters (and, for the grid, aggregates) inside DuckDB with dplyr, collects only what it needs and returns a ggplot object you can change further.
+
+```r
+install.packages(c("ggplot2", "sf", "rnaturalearth", "rnaturalearthdata"))
+# finer coastline, much better close to the coast (used automatically if installed):
+install.packages("rnaturalearthhires", repos = "https://ropensci.r-universe.dev")
+
+con <- DBI::dbConnect(duckdb::duckdb())
+eflalo_json_to_duckdb(eflalo_dummy_path(), con)
+
+plot_trips(con)                                         # tracks, with fishing highlighted
+plot_trips(con, ft_ref = c("TRIP002", "TRIP003"))       # selected trips
+plot_fishing_raster(con, bbox = c(-9.5, 42.1, -8.7, 42.7))   # fishing positions per 0.01 degree cell
+plot_catch_by_vessel(con)                               # landings by species and vessel
+plot_catch_by_vessel(con, value = "euro")
+```
+
+0.01 degree cells are about 1 km, so map a small area with `bbox`, or use a larger `cell_size`.
+
+The positions in the dummy data are simulated (see `data-raw/simulate_positions.R`): Jose's logbook data has one end position per log event, and the tracks are built around those.
+
 ## Database tables
 
 | Table | One row per | Key | Links to |
