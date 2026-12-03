@@ -20,6 +20,8 @@
 #' * [eflalo_validate()]: check a JSON file against the schema.
 #' * [eflalo_json_read()] and [eflalo_json_write()]: convert between JSON and
 #'   a list of tibbles, without a database.
+#' * [eflalo_json_to_gpkg()] and [eflalo_gpkg_write()]: write the data to a
+#'   GeoPackage for QGIS and other GIS software.
 #' * [plot_trips()], [plot_fishing_raster()] and [plot_catch_by_vessel()]:
 #'   example plots of data in the database.
 #'

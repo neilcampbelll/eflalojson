@@ -118,6 +118,31 @@ plot_catch_by_vessel(con, value = "euro")
 
 The positions in the dummy data are simulated (see `data-raw/simulate_positions.R`): Jose's logbook data has one end position per log event, and the tracks are built around those.
 
+## GeoPackage for QGIS
+
+`eflalo_json_to_gpkg()` writes a JSON file to a GeoPackage, which QGIS and other GIS software open directly (in QGIS, drag the file into the map or use *Layer → Add Layer → Add Vector Layer*):
+
+```r
+eflalo_json_to_gpkg(eflalo_dummy_path(), "dummy.gpkg")
+eflalo_json_to_gpkg("partner_data.json", "partner_data.gpkg", overwrite = TRUE)
+```
+
+| Layer | Contents |
+|---|---|
+| `positions` | points, one per position, with all position fields |
+| `tracks` | lines, one per trip (positions not matched to a trip: one per vessel per day), with first and last time and numbers of positions and fishing positions |
+| `log_events` | points at each log event's end position (or start position), with its vessel and total landed weight and value |
+| `vessels`, `trips`, `catches` | tables without geometry, for joins |
+
+Times are stored in UTC. To write data from the database instead, collect the tables and use `eflalo_gpkg_write()`:
+
+```r
+tables <- lapply(c(vessels = "vessels", trips = "trips", log_events = "log_events",
+                   catches = "catches", positions = "positions"),
+                 function(t) collect(tbl(con, t)))
+eflalo_gpkg_write(tables, "from_database.gpkg")
+```
+
 ## Database tables
 
 | Table | One row per | Key | Links to |

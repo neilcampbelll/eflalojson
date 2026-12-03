@@ -1,6 +1,6 @@
 Package: eflalojson
 Title: Exchange EFLALO and TACSAT Fisheries Data as JSON and Store It in DuckDB
-Version: 0.3.1
+Version: 0.4.0
 Authors@R:
     c(person("Neil", "Campbell", email = "neil.campbell@ices.dk", role = c("aut", "cre")),
       person("Jose", "Rodriguez Gutierrez", email = "jose.rodriguez@ieo.csic.es", role = "aut"),
