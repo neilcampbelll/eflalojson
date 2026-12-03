@@ -10,7 +10,7 @@ Work with logbook data and position data as JSON, and store it in **DuckDB** for
 
 ```r
 # install.packages("remotes")
-remotes::install_local("eflalojson_0.1.0.tar.gz")   # or install_github() once it is on GitHub
+remotes::install_github("neilcampbelll/eflalojson")  
 install.packages("duckdb")                          # for the database functions
 ```
 
