@@ -72,19 +72,25 @@ library(dplyr)
 
 con <- DBI::dbConnect(duckdb::duckdb(), "eflalo_tacsat.duckdb")
 
-# load a JSON file (checked against the schema first)
-eflalo_json_to_duckdb("partner_data.json", con)
+# load a JSON file (checked against the schema first): here the dummy data,
+# or the path to your own file
+eflalo_json_to_duckdb(eflalo_dummy_path(), con)
 
 # work with the tables
 tbl(con, "positions") |> count(VE_REF, SI_STATE)
 
-# write results back, e.g. validated activity
+# write results back, e.g. validated activity: here a simple speed rule
+# for the trip left unvalidated in the dummy data
+new_states <- tbl(con, "positions") |>
+  filter(FT_REF == "TRIP012") |>
+  transmute(VE_REF, SI_DATIM, SI_STATE = if_else(SI_SP < 3, "fishing", "steaming"))
 rows_update(tbl(con, "positions"), new_states, by = c("VE_REF", "SI_DATIM"),
-            copy = TRUE, in_place = TRUE, unmatched = "ignore")
+            in_place = TRUE, unmatched = "ignore")
+# (if the results are a data frame in R, add copy = TRUE)
 
 # export to JSON (checked against the schema afterwards)
 duckdb_to_eflalo_json(con, "export.json")
-duckdb_to_eflalo_json(con, "export_NOR00042.json", ve_ref = "NOR00042")
+duckdb_to_eflalo_json(con, "export_VES012.json", ve_ref = "VES012")
 
 DBI::dbDisconnect(con, shutdown = TRUE)
 ```
