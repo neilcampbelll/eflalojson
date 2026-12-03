@@ -49,7 +49,7 @@ eflalo_dummy_path()
 The same data are available as datasets, as tables in the same form as the database:
 
 ```r
-eflalo_example            # or data(eflalo_example)
+data(eflalo_example)
 eflalo_dummy$catches
 ```
 
