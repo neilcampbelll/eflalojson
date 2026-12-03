@@ -40,7 +40,7 @@ order_tables <- function(tables) {
   v <- arrange(tables$vessels, VE_REF)
   t <- arrange(tables$trips, match(VE_REF, v$VE_REF), FT_DDATIM, FT_REF)
   l <- arrange(tables$log_events, match(FT_REF, t$FT_REF), LE_ID)
-  c <- arrange(tables$catches, match(LE_ID, l$LE_ID))
+  c <- arrange(tables$catches, match(LE_ID, l$LE_ID), LE_SPP)   # species alphabetical, as on export
   p <- arrange(tables$positions, match(VE_REF, v$VE_REF), SI_DATIM)
   list(vessels = v, trips = t, log_events = l, catches = c, positions = p)
 }
